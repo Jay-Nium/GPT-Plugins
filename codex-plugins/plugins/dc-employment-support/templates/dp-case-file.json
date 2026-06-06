@@ -1,0 +1,62 @@
+{
+  "clientName": "Tariq O'Meally",
+  "matterName": "DP disability accommodation and retaliation support",
+  "jurisdiction": "Washington, DC",
+  "forumPosture": "OHR intake/evidence support",
+  "claimFocus": [
+    "disability_discrimination",
+    "failure_to_accommodate",
+    "retaliation"
+  ],
+  "knownTimeline": [
+    {
+      "date": "2025-04-25",
+      "event": "Treatment relationship began according to provider letter.",
+      "source": "Accomodation Letter_TO (2).pdf"
+    },
+    {
+      "date": "2025-10-17",
+      "event": "Accommodation request referenced by OHR documentation request.",
+      "source": "Gmail - Supporting Documentation request - 21001.pdf"
+    },
+    {
+      "date": "2026-01-16",
+      "event": "Provider accommodation letter listed requested workplace supports.",
+      "source": "Accomodation Letter_TO (2).pdf"
+    },
+    {
+      "date": "2026-02-09",
+      "event": "Leadership meeting follow-up framed workplace disagreement as professionalism concern.",
+      "source": "Dance Place Mail - Follow-Up on Today’s Leadership Meeting.pdf"
+    },
+    {
+      "date": "2026-03-13",
+      "event": "OHR requested supporting documentation for DCHRA disability discrimination, failure to accommodate, and retaliation.",
+      "source": "Gmail - Supporting Documentation request - 21001.pdf"
+    },
+    {
+      "date": "2026-03-19",
+      "event": "Reasonable-accommodation follow-up meeting discussed approved accommodations and implementation limits.",
+      "source": "Resaonable Accommdation Follow- Up Meeting.pdf"
+    }
+  ],
+  "evidenceInventory": [
+    "Accomodation Letter_TO (2).pdf",
+    "Gmail - Supporting Documentation request - 21001.pdf",
+    "Resaonable Accommdation Follow- Up Meeting.pdf",
+    "Dance Place Mail - Follow-Up on Today’s Leadership Meeting.pdf",
+    "DP_Consent Authorization_Background Check (2).pdf",
+    "Amtrak 01_17_2026.pdf",
+    "Amtrak_ eTicket and Receipt for Your 02_16_2026.pdf"
+  ],
+  "ohrRequestedItems": [
+    "2024 disability disclosure records",
+    "October 17, 2025 accommodation request",
+    "mediation attempt records",
+    "related accommodation communications",
+    "2025 performance review or excerpts citing poor emotional regulation",
+    "communications or exclusion evidence",
+    "assistant role dissolution evidence"
+  ],
+  "desiredOutcome": "Prepare an attorney-reviewable OHR support packet, preserve claims, and identify strategic options."
+}

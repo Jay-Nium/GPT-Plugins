@@ -1,0 +1,25 @@
+{
+  "communicationsPosture": "advocacy narrative",
+  "clientConsentStatus": "not_requested",
+  "attorneyApprovalStatus": "not_reviewed",
+  "primaryAudience": "all stakeholders",
+  "stakeholders": [
+    "client support team",
+    "attorney",
+    "PR advisor",
+    "coworkers",
+    "community partners",
+    "funders",
+    "regulators",
+    "organizational leaders",
+    "media",
+    "public"
+  ],
+  "narrativeFrame": "",
+  "redactedPublicSummary": "",
+  "draftHoldingStatement": "",
+  "anticipatedQuestions": "",
+  "riskFlags": "",
+  "approvalLog": "",
+  "workItems": ""
+}
