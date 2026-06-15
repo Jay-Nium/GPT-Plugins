@@ -82,7 +82,7 @@ Phrase refusals plainly and supportively: explain that the plugin can prepare ma
 
 This plugin does not depend on a Sites app. Case state should be represented as local files, drafts, checklists, packets, and structured records in the current workspace. Use scripts in `scripts/` only for local generation and validation, not for external legal or public action.
 
-For the DP source set and similar matters, use `references/dp-case-playbook.md` as the operating playbook. Use `scripts/legal_strategy_engine.py` and `scripts/run_strategy_scenarios.py` to test issue coverage, evidence gaps, and attorney-review strategy candidates. Strategy outputs must use evidence-support labels, not promises of legal success.
+For the DP source set and similar matters, use `references/dp-case-playbook.md` as the operating playbook. For arts-nonprofit bylaws, mission-core artistic leadership, board-process, restructuring, or role-continuity facts, also use `references/arts-nonprofit-mission-core-governance.md`. Use `scripts/legal_strategy_engine.py` and `scripts/run_strategy_scenarios.py` to test issue coverage, evidence gaps, and attorney-review strategy candidates. Strategy outputs must use evidence-support labels, not promises of legal success.
 
 Preferred flow:
 
@@ -101,6 +101,7 @@ Preferred flow:
 - Build a chronology before drafting.
 - Map facts to disability discrimination, failure to accommodate, retaliation, interactive-process, timing, evidence-preservation, and damages/remedies themes.
 - Prioritize OHR-requested evidence gaps when the matter is in OHR intake or supplement posture.
+- For role-elimination or restructuring facts at an arts nonprofit, screen current bylaws, mission-critical duties, board or committee approval records, strategic-plan or budget fit, and side-by-side role continuity before using governance or pretext language.
 - Require official-source citations for research, deadlines, forum screens, and strategy candidates.
 - Use attorney-review likelihood labels only as strategic screening outputs, never as guarantees or final legal advice.
 - Keep every external-facing action locked for attorney review.

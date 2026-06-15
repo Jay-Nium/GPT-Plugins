@@ -20,6 +20,14 @@ SECTIONS = {
         "role or responsibility changes",
         "exclusion from meetings, tools, or information",
     ],
+    "Mission-Core Nonprofit Role Governance": [
+        "current bylaws and amendments",
+        "articles, officer list, committee charters, or delegated-authority records",
+        "mission statements, strategic plans, annual reports, and grant narratives",
+        "eliminated, revised, interim, and replacement role descriptions",
+        "side-by-side comparison of duties, budget lines, reporting lines, and decision authority",
+        "board or committee minutes, written consents, budget approvals, and governance-review records",
+    ],
     "Pay Records": ["pay stubs", "time records", "schedules", "tip records", "final paycheck records"],
     "Communications": ["emails", "texts", "chat messages", "meeting notes"],
     "Policies": ["handbook", "discipline policies", "leave policies", "accommodation policies"],
@@ -62,7 +70,7 @@ def reconciliation_lines(case: dict) -> list[str]:
                 category = source.get("category", "Uncategorized")
                 lines.append(f"  - Source: {source_path} ({category}; {tags})")
         else:
-            lines.append("  - Source: not detected in current DP source set")
+            lines.append("  - Source: not detected in current source set")
         if item.get("reviewNote"):
             lines.append(f"  - Review note: {item['reviewNote']}")
     lines.append("")
@@ -129,6 +137,7 @@ def main() -> int:
             "## Redaction Reminder",
             "",
             "Review for unrelated medical, financial, family, third-party, privileged, or highly sensitive information before sharing.",
+            "Do not contact governance participants, current employees, witnesses, agencies, funders, donors, media, or public stakeholders through this checklist.",
             "",
         ]
     )

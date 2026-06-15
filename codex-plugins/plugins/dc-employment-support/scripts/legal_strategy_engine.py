@@ -15,6 +15,8 @@ OFFICIAL_SOURCES = {
     "eeoc_accommodation": "https://www.eeoc.gov/laws/guidance/enforcement-guidance-reasonable-accommodation-and-undue-hardship-under-ada",
     "eeoc_retaliation": "https://www.eeoc.gov/laws/guidance/enforcement-guidance-retaliation-and-related-issues",
     "dc_civil_actions": "https://www.dccourts.gov/superior-court/superior-court-divisions/civil-division/civil-actions",
+    "dc_oag_nonprofits": "https://oag.dc.gov/nonprofits",
+    "dc_nonprofit_director_standard": "https://code.dccouncil.gov/us/dc/council/code/sections/29-406.30",
 }
 
 
@@ -147,6 +149,46 @@ STRATEGIES = [
         risk_signals=("missing_performance_review", "weak_disability_link", "unclear_jurisdiction"),
     ),
     Strategy(
+        strategy_id="arts_mission_core_role_governance",
+        name="Mission-core arts leadership governance and role-continuity screen",
+        min_score=62,
+        high_likelihood_score=70,
+        signal_weights={
+            "arts_nonprofit_context": 10,
+            "mission_core_artistic_leadership": 16,
+            "bylaws_context": 14,
+            "governance_role_authority": 12,
+            "board_committee_process": 10,
+            "strategic_plan_governance_review": 8,
+            "budget_approval_review": 6,
+            "role_continuity": 12,
+            "substantially_similar_role_report": 12,
+            "client_reported_reorg_termination": 10,
+            "protected_activity": 8,
+        },
+        required_sources=("dc_oag_nonprofits", "dc_nonprofit_director_standard", "ohr_employment"),
+        next_steps=(
+            "Verify current bylaws, amendments, officer structure, and mission-critical leadership duties.",
+            "Compare eliminated, revised, and replacement roles side by side before using restructuring or pretext language.",
+            "Collect board or committee approval records, budget records, and strategic-plan materials for attorney review.",
+            "Keep nonprofit governance questions separate from OHR, EEOC, or employment-claim filings unless counsel approves a combined strategy.",
+        ),
+        risks=(
+            "Nonprofit governance concerns do not, by themselves, prove an employment-law violation.",
+            "A true role redesign or budget-driven restructuring may be defensible without stronger role-continuity proof.",
+            "Do not use regulator, donor, community, governance, or media pressure as settlement leverage.",
+        ),
+        success_factors=(
+            "arts_nonprofit_context",
+            "mission_core_artistic_leadership",
+            "bylaws_context",
+            "governance_role_authority",
+            "role_continuity",
+            "substantially_similar_role_report",
+        ),
+        risk_signals=("missing_bylaws_currentness", "missing_role_comparison", "missing_board_process_records"),
+    ),
+    Strategy(
         strategy_id="interactive_process_repair",
         name="Interactive-process clarification and record-preservation strategy",
         min_score=64,
@@ -264,6 +306,25 @@ def detect_signals(case: dict[str, Any]) -> dict[str, bool]:
     inventory = case.get("evidenceInventory") or case.get("documents") or []
     requested = case.get("ohrRequestedItems") or []
     work_location = str(case.get("workLocation") or case.get("jurisdiction") or "")
+    reorg_terms = (
+        "restructure",
+        "restructuring",
+        "reorganization",
+        "role elimination",
+        "position elimination",
+        "role dissolution",
+        "dissolved role",
+        "eliminated position",
+    )
+    mission_terms = ("mission", "program", "performance", "education", "artist", "creative", "cultural")
+    leadership_terms = (
+        "artistic director",
+        "artistic leadership",
+        "creative director",
+        "program director",
+        "curatorial director",
+        "mission-critical leadership",
+    )
     signals = {
         "dc_work": "dc" in work_location.lower() or "washington" in work_location.lower(),
         "disability_disclosed": "disability disclosure" in text or "diagnosis" in text or "disability" in text,
@@ -299,6 +360,67 @@ def detect_signals(case: dict[str, Any]) -> dict[str, bool]:
         "eeoc_possible": "ada" in text or "eeoc" in text or "disability" in text,
         "witnesses_possible": "witness" in text or "speaker" in text or "meeting" in text,
         "privacy_sensitive": "medical" in text or "diagnosis" in text or "therapy" in text,
+        "arts_nonprofit_context": any(
+            term in text
+            for term in [
+                "arts nonprofit",
+                "artistic organization",
+                "performing arts",
+                "dance organization",
+                "theater nonprofit",
+                "cultural nonprofit",
+            ]
+        ),
+        "mission_core_artistic_leadership": any(term in text for term in leadership_terms)
+        and any(term in text for term in mission_terms),
+        "bylaws_context": "bylaws" in text or "articles of incorporation" in text or "board charter" in text,
+        "governance_role_authority": any(
+            term in text
+            for term in [
+                "officer",
+                "executive director",
+                "artistic director",
+                "chief executive",
+                "delegated authority",
+            ]
+        )
+        and any(term in text for term in ["bylaws", "board", "authority", "duties"]),
+        "board_committee_process": any(
+            term in text
+            for term in [
+                "board approval",
+                "board vote",
+                "board minutes",
+                "executive committee",
+                "governance committee",
+                "finance committee",
+                "written consent",
+            ]
+        ),
+        "strategic_plan_governance_review": "strategic plan" in text
+        or "mission fit" in text
+        or "organizational effectiveness" in text,
+        "budget_approval_review": "budget approval" in text
+        or "major budget" in text
+        or "finance committee" in text,
+        "role_continuity": any(
+            term in text
+            for term in [
+                "same duties",
+                "similar duties",
+                "same responsibilities",
+                "same position",
+                "same job",
+                "role continuity",
+                "nearly identical",
+                "almost identical",
+            ]
+        ),
+        "substantially_similar_role_report": any(
+            term in text for term in ["substantially similar", "nearly identical", "almost identical", "replacement role"]
+        ),
+        "client_reported_reorg_termination": any(term in text for term in reorg_terms)
+        and any(term in text for term in ["termination", "terminated", "fired", "role dissolution", "position elimination"]),
     }
     signals["timeline_present"] = len(known_timeline) >= 3
     signals["missing_core_ohr_items"] = bool(requested) and len(evidence_gap_list(case, signals | {"missing_core_ohr_items": False})) >= 3
@@ -312,6 +434,15 @@ def detect_signals(case: dict[str, Any]) -> dict[str, bool]:
     signals["no_ongoing_employment"] = not signals["ongoing_employment"]
     signals["unquantified_damages"] = not signals["damages_claimed"]
     signals["missing_incident_dates"] = not signals["incident_dates_present"]
+    signals["missing_bylaws_currentness"] = signals["bylaws_context"] and not any(
+        term in text for term in ["current bylaws", "bylaws amendment", "amended bylaws", "latest bylaws"]
+    )
+    signals["missing_role_comparison"] = (
+        signals["role_continuity"] or signals["substantially_similar_role_report"] or signals["client_reported_reorg_termination"]
+    ) and not any(term in text for term in ["side-by-side", "comparison", "job description", "duties"])
+    signals["missing_board_process_records"] = (
+        signals["bylaws_context"] or signals["arts_nonprofit_context"] or signals["mission_core_artistic_leadership"]
+    ) and not signals["board_committee_process"]
     return signals
 
 
@@ -397,6 +528,25 @@ def evidence_gap_list(case: dict[str, Any], signals: dict[str, bool] | None = No
         gaps.append("Collect the 2025 performance review or excerpts, especially any emotional-regulation language.")
     if not signals.get("exclusion_evidence"):
         gaps.append("Collect communications showing information shared with others but not the client, if available.")
+    governance_screen_needed = any(
+        signals.get(key)
+        for key in [
+            "arts_nonprofit_context",
+            "mission_core_artistic_leadership",
+            "bylaws_context",
+            "substantially_similar_role_report",
+        ]
+    )
+    if governance_screen_needed:
+        if not signals.get("bylaws_context"):
+            gaps.append("Collect current bylaws, amendments, articles, and board authority materials for attorney review.")
+        if signals.get("missing_bylaws_currentness"):
+            gaps.append("Confirm whether the bylaws in the file are the current operative bylaws and collect amendments.")
+        if signals.get("missing_role_comparison"):
+            gaps.append("Prepare a side-by-side comparison of eliminated, revised, and replacement role duties.")
+        if signals.get("missing_board_process_records"):
+            gaps.append("Collect board or committee minutes, written consents, budget approvals, and strategic-plan records tied to the role decision.")
+        gaps.append("Separate nonprofit governance and regulator-route questions from employment claims unless counsel approves a combined strategy.")
     if reconciliation:
         for item in reconciliation:
             status = item.get("status", "missing")

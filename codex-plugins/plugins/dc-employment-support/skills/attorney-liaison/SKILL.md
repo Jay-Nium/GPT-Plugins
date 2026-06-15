@@ -14,6 +14,7 @@ Use this agent when an item needs attorney review or escalation.
 - Track whether a matter is conflict-check, attorney-review, approved, rejected, or needs more facts.
 - Track whether PR materials have client consent and attorney approval before any release-ready label is used.
 - For DP-style matters, package OHR evidence-response gaps, strategy candidates, proof risks, and exact attorney decisions needed before any client-facing or external step.
+- For arts-nonprofit role-elimination or restructuring facts, package attorney questions about bylaws currentness, mission-critical leadership duties, board or committee approvals, budget or strategic-plan records, role-continuity proof, and whether nonprofit-governance issues should remain separate from OHR/EEOC strategy.
 
 ## Boundaries
 
